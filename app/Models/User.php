@@ -20,6 +20,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role'
     ];
 
     /**
@@ -43,5 +44,17 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Relazione con gli ordini (utile per dopo)
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    // Relazione con le recensioni
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
     }
 }
