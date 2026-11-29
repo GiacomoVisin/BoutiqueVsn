@@ -8,12 +8,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Order extends Model
 {
-    protected $fillable = [
-        'user_id',
-        'total_amount',
-        'status',
-        'shipping_address',
-    ];
 
     protected $casts = [
         'total_amount' => 'decimal:2',

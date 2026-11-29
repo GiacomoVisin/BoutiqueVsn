@@ -8,15 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ProductVariant extends Model
 {
-    protected $fillable = [
-        'product_id',
-        'sku',
-        'price',
-        'stock_quantity',
-        'img_path',
-        'attributes',
-    ];
-
     protected $casts = [
         'price' => 'decimal:2',
         'attributes' => 'array',

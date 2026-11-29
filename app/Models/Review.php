@@ -7,14 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Review extends Model
 {
-    protected $fillable = [
-        'user_id',
-        'product_id',
-        'rating',
-        'comment',
-        'is_approved',
-    ];
-
     protected $casts = [
         'is_approved' => 'boolean',
     ];
