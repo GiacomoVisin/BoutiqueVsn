@@ -9,8 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ProductVariant extends Model
 {
     protected $casts = [
-        'price' => 'decimal:2',
-        'attributes' => 'array',
+        'attributes' => 'array'
     ];
 
     protected $appends = ['image_url'];
