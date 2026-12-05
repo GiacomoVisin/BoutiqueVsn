@@ -2,102 +2,106 @@
 
 namespace Database\Seeders;
 
+use Illuminate\Database\Seeder;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductVariant;
-use Illuminate\Database\Seeder;
 
 class ProfumiSeeder extends Seeder
 {
     public function run(): void
     {
-        // Usiamo firstOrCreate per recuperare la categoria 'profumi' o crearla se manca
-        $perfumeCategory = Category::firstOrCreate(
-            ['slug' => 'profumi'],
-            ['name' => 'Profumi']
-        );
+        $category = Category::where('slug', 'profumi')->first();
+        $basePath = 'imgProfumi/';
 
-        // --- PRODOTTO 1: Dolce & Gabbana - The One ---
+        // ==========================================
+        // 1. DOLCE & GABBANA - THE ONE
+        // ==========================================
         $dgTheOne = new Product();
-        $dgTheOne->category_id = $perfumeCategory->id;
+        $dgTheOne->category_id = $category->id;
         $dgTheOne->name = 'The One Eau de Parfum';
-        $dgTheOne->slug = 'dolce-gabbana-the-one-edp';
-        $dgTheOne->description = 'Una fragranza orientale floreale calda e sensuale, con note di ambra, vaniglia e pesca.';
+        $dgTheOne->slug = 'dolce-gabbana-the-one';
         $dgTheOne->brand = 'Dolce & Gabbana';
-        $dgTheOne->img_path = 'imgProfumi/D&Gtheone.png';
+        $dgTheOne->description = 'Fragranza orientale speziata dal carattere caldo e avvolgente, con note di tabacco, ambra dorata, zenzero e agrumi.';
+        $dgTheOne->img_path = $basePath . 'D&Gtheone.png';
         $dgTheOne->is_active = true;
         $dgTheOne->save();
 
-        $varDgTheOne = new ProductVariant();
-        $varDgTheOne->product_id = $dgTheOne->id;
-        $varDgTheOne->sku = 'DG-THEONE-75ML';
-        $varDgTheOne->price = '98.00';
-        $varDgTheOne->stock_quantity = 25;
-        $varDgTheOne->attributes = ['volume' => '75ml'];
-        $varDgTheOne->img_path = 'imgProfumi/D&Gtheone.png';
-        $varDgTheOne->save();
+        $varTheOne = new ProductVariant();
+        $varTheOne->product_id = $dgTheOne->id;
+        $varTheOne->sku = 'DG-ONE-100';
+        $varTheOne->price = 98.00;
+        $varTheOne->stock_quantity = 14;
+        $varTheOne->attributes = ['formato' => '100 ml'];
+        $varTheOne->img_path = $basePath . 'D&Gtheone.png';
+        $varTheOne->save();
 
-
-        // --- PRODOTTO 2: Kayali - Vanilla | 28 ---
-        $kayali = new Product();
-        $kayali->category_id = $perfumeCategory->id;
-        $kayali->name = 'Vanilla | 28';
-        $kayali->slug = 'kayali-vanilla-28';
-        $kayali->description = 'Un capolavoro avvolgente che unisce vaniglia di Madagascar, orchidea brasiliana e zucchero di canna tonka.';
-        $kayali->brand = 'Kayali';
-        $kayali->img_path = 'imgProfumi/kayali28.png';
-        $kayali->is_active = true;
-        $kayali->save();
+        // ==========================================
+        // 2. KAYALI - VANILLA | 28
+        // ==========================================
+        $kayali28 = new Product();
+        $kayali28->category_id = $category->id;
+        $kayali28->name = 'Vanilla | 28 Eau de Parfum';
+        $kayali28->slug = 'kayali-vanilla-28';
+        $kayali28->brand = 'Kayali';
+        $kayali28->description = 'Profumo caldo e gourmand che unisce orchidea vanigliata, fava tonka del Brasile, ambra e zucchero di canna.';
+        $kayali28->img_path = $basePath . 'kayali28.png';
+        $kayali28->is_active = true;
+        $kayali28->save();
 
         $varKayali = new ProductVariant();
-        $varKayali->product_id = $kayali->id;
-        $varKayali->sku = 'KAYALI-VANILLA-50ML';
-        $varKayali->price = '105.00';
-        $varKayali->stock_quantity = 20;
-        $varKayali->attributes = ['volume' => '50ml'];
-        $varKayali->img_path = 'imgProfumi/kayali28.png';
+        $varKayali->product_id = $kayali28->id;
+        $varKayali->sku = 'KAY-V28-50';
+        $varKayali->price = 89.00;
+        $varKayali->stock_quantity = 16;
+        $varKayali->attributes = ['formato' => '50 ml'];
+        $varKayali->img_path = $basePath . 'kayali28.png';
         $varKayali->save();
 
-
-        // --- PRODOTTO 3: Dior - Sauvage ---
-        $sauvage = new Product();
-        $sauvage->category_id = $perfumeCategory->id;
-        $sauvage->name = 'Sauvage Eau de Parfum';
-        $sauvage->slug = 'dior-sauvage-edp';
-        $sauvage->description = 'Una fragranza fresca e nobile, caratterizzata da note agrumate di bergamotto di Calabria e un fondo legnoso di ambroxan.';
-        $sauvage->brand = 'Dior';
-        $sauvage->img_path = 'imgProfumi/sauvage.png';
-        $sauvage->is_active = true;
-        $sauvage->save();
+        // ==========================================
+        // 3. DIOR - SAUVAGE EAU DE PARFUM
+        // ==========================================
+        $diorSauvage = new Product();
+        $diorSauvage->category_id = $category->id;
+        $diorSauvage->name = 'Sauvage Eau de Parfum';
+        $diorSauvage->slug = 'dior-sauvage-eau-de-parfum';
+        $diorSauvage->brand = 'Dior';
+        $diorSauvage->description = 'Composizione fresca e decisa con bergamotto di Calabria, pepe di Sichuan, anice stellato e ambroxan.';
+        $diorSauvage->img_path = $basePath . 'sauvage.png';
+        $diorSauvage->is_active = true;
+        $diorSauvage->save();
 
         $varSauvage = new ProductVariant();
-        $varSauvage->product_id = $sauvage->id;
-        $varSauvage->sku = 'DIOR-SAUVAGE-100ML';
-        $varSauvage->price = '125.00';
-        $varSauvage->stock_quantity = 30;
-        $varSauvage->attributes = ['volume' => '100ml'];
-        $varSauvage->img_path = 'imgProfumi/sauvage.png';
+        $varSauvage->product_id = $diorSauvage->id;
+        $varSauvage->sku = 'DIO-SVG-100';
+        $varSauvage->price = 115.00;
+        $varSauvage->stock_quantity = 12;
+        $varSauvage->attributes = ['formato' => '100 ml'];
+        $varSauvage->img_path = $basePath . 'sauvage.png';
         $varSauvage->save();
 
-
-        // --- PRODOTTO 4: Sol de Janeiro - Cheirosa 62 ---
+        // ==========================================
+        // 4. SOL DE JANEIRO - CHEIROSA 62
+        // ==========================================
         $solDeJaneiro = new Product();
-        $solDeJaneiro->category_id = $perfumeCategory->id; // Nota: controlla che la variabile sia $solDeJaneiro (con la D maiuscola come definita)
+        $solDeJaneiro->category_id = $category->id;
         $solDeJaneiro->name = 'Cheirosa 62 Perfume Mist';
-        $solDeJaneiro->slug = 'sol-de-janeiro-cheirosa-62';
-        $solDeJaneiro->description = 'Profumo per capelli e corpo iconico con deliziose note di caramello salato, pistacchio e vaniglia.';
+        $solDeJaneiro->slug = 'sol-de-janeiro-cheirosa-62-perfume-mist';
         $solDeJaneiro->brand = 'Sol de Janeiro';
-        $solDeJaneiro->img_path = 'imgProfumi/solDeJanerio.png';
+        $solDeJaneiro->description = 'Bruma profumata solare per corpo e capelli con note golose di pistacchio, caramello salato e vaniglia.';
+        $solDeJaneiro->img_path = $basePath . 'solDeJanerio.png';
         $solDeJaneiro->is_active = true;
         $solDeJaneiro->save();
 
         $varSol = new ProductVariant();
         $varSol->product_id = $solDeJaneiro->id;
-        $varSol->sku = 'SDJ-CH62-90ML';
-        $varSol->price = '24.00';
-        $varSol->stock_quantity = 50;
-        $varSol->attributes = ['volume' => '90ml'];
-        $varSol->img_path = 'imgProfumi/solDeJanerio.png';
+        $varSol->sku = 'SDJ-C62-90';
+        $varSol->price = 24.00;
+        $varSol->stock_quantity = 25;
+        $varSol->attributes = ['formato' => '90 ml'];
+        $varSol->img_path = $basePath . 'solDeJanerio.png';
         $varSol->save();
     }
 }
+
+?>
