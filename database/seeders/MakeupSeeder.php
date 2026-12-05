@@ -2,172 +2,175 @@
 
 namespace Database\Seeders;
 
+use Illuminate\Database\Seeder;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductVariant;
-use Illuminate\Database\Seeder;
 
 class MakeupSeeder extends Seeder
 {
     public function run(): void
     {
-        // Recuperiamo la categoria Makeup dal database
-        $makeupCategory = Category::where('slug', 'makeup')->first();
+        $category = Category::where('slug', 'makeup')->first();
+        $basePath = 'imgMakeup/';
 
-        // --- BLUSH YVES SAINT LAURENT ---
+        // ==========================================
+        // 1. CIPRIA HUDA BEAUTY (7 VARIANTI)
+        // ==========================================
+        $cipriaHuda = new Product();
+        $cipriaHuda->category_id = $category->id;
+        $cipriaHuda->name = 'Easy Bake Setting Powder';
+        $cipriaHuda->slug = 'huda-beauty-easy-bake-setting-powder';
+        $cipriaHuda->brand = 'Huda Beauty';
+        $cipriaHuda->description = 'Cipria viso compatta e levigante dal finish mat naturale, ideale per fissare il make-up a lungo e minimizzare l\'effetto lucido.';
+        $cipriaHuda->img_path = $basePath . 'CipriaHudaCherryBlossomCake.png';
+        $cipriaHuda->is_active = true;
+        $cipriaHuda->save();
 
-        $blushYslConfigs = [
-            ['name' => 'YSL Make Me Blush - N.06', 'slug' => 'ysl-make-me-blush-06', 'file' => 'BlushYSLn06.png', 'sku' => 'YSL-BLUSH-06', 'shade' => 'N. 06'],
-            ['name' => 'YSL Make Me Blush - N.37', 'slug' => 'ysl-make-me-blush-37', 'file' => 'BlushYSLn37.png', 'sku' => 'YSL-BLUSH-37', 'shade' => 'N. 37'],
-            ['name' => 'YSL Make Me Blush - N.42', 'slug' => 'ysl-make-me-blush-42', 'file' => 'BlushYSLn42.png', 'sku' => 'YSL-BLUSH-42', 'shade' => 'N. 42'],
-            ['name' => 'YSL Make Me Blush - N.44', 'slug' => 'ysl-make-me-blush-44', 'file' => 'BlushYSLn44.png', 'sku' => 'YSL-BLUSH-44', 'shade' => 'N. 44'],
-            ['name' => 'YSL Make Me Blush - N.54', 'slug' => 'ysl-make-me-blush-54', 'file' => 'BlushYSLn54.png', 'sku' => 'YSL-BLUSH-54', 'shade' => 'N. 54'],
-            ['name' => 'YSL Make Me Blush - N.87', 'slug' => 'ysl-make-me-blush-87', 'file' => 'BlushYSLn87.png', 'sku' => 'YSL-BLUSH-87', 'shade' => 'N. 87'],
-            ['name' => 'YSL Make Me Blush - N.93', 'slug' => 'ysl-make-me-blush-93', 'file' => 'BlushYSn93.png', 'sku' => 'YSL-BLUSH-93', 'shade' => 'N. 93'],
+        $variantiCipria = [
+            ['sku' => 'HB-CIP-CBC', 'shade' => 'Cherry Blossom Cake', 'prezzo' => 38.00, 'stock' => 15, 'img' => 'CipriaHudaCherryBlossomCake.png'],
+            ['sku' => 'HB-CIP-BNB', 'shade' => 'Banana Bread', 'prezzo' => 38.00, 'stock' => 20, 'img' => 'CipriaHudaBananaBread.png'],
+            ['sku' => 'HB-CIP-BLD', 'shade' => 'Blondie', 'prezzo' => 38.00, 'stock' => 12, 'img' => 'CipriaHudaBlondie.png'],
+            ['sku' => 'HB-CIP-KNF', 'shade' => 'Kunafa', 'prezzo' => 38.00, 'stock' => 10, 'img' => 'CipriaHudaKunafa.png'],
+            ['sku' => 'HB-CIP-MCC', 'shade' => 'Matcha Cupcake', 'prezzo' => 38.00, 'stock' => 9, 'img' => 'CipriaHudaMatchaCupcake.png'],
+            ['sku' => 'HB-CIP-MMC', 'shade' => 'Matcha Milk Cake', 'prezzo' => 38.00, 'stock' => 14, 'img' => 'CipriaHudaMatchaMilkCake.png'],
+            ['sku' => 'HB-CIP-PNC', 'shade' => 'Pound Cake', 'prezzo' => 38.00, 'stock' => 18, 'img' => 'CipriaHudaPoundCake.png'],
         ];
 
-        foreach ($blushYslConfigs as $config) {
-            $product = new Product();
-            $product->category_id = $makeupCategory->id;
-            $product->name = $config['name'];
-            $product->slug = $config['slug'];
-            $product->description = 'Blush liquido a lunga tenuta con finitura radiosa e naturale di Yves Saint Laurent.';
-            $product->brand = 'Yves Saint Laurent';
-            $product->img_path = 'imgMakeup/' . $config['file'];
-            $product->is_active = true;
-            $product->save();
-
-            $variant = new ProductVariant();
-            $variant->product_id = $product->id;
-            $variant->sku = $config['sku'];
-            $variant->price = '45.00';
-            $variant->stock_quantity = 25;
-            $variant->attributes = ['colore' => $config['shade']];
-            $variant->img_path = 'imgMakeup/' . $config['file'];
-            $variant->save();
+        foreach ($variantiCipria as $item) {
+            $var = new ProductVariant();
+            $var->product_id = $cipriaHuda->id;
+            $var->sku = $item['sku'];
+            $var->price = $item['prezzo'];
+            $var->stock_quantity = $item['stock'];
+            $var->attributes = ['tonalita' => $item['shade']];
+            $var->img_path = $basePath . $item['img'];
+            $var->save();
         }
 
+        // ==========================================
+        // 2. BLUSH YSL MAKE ME BLUSH (7 VARIANTI)
+        // ==========================================
+        $blushYsl = new Product();
+        $blushYsl->category_id = $category->id;
+        $blushYsl->name = 'Make Me Blush Powder';
+        $blushYsl->slug = 'ysl-make-me-blush-powder';
+        $blushYsl->brand = 'Yves Saint Laurent';
+        $blushYsl->description = 'Blush in polvere setoso e modulabile dal finish vellutato a lunga tenuta, per ravvivare l\'incarnato con un tocco luminoso.';
+        $blushYsl->img_path = $basePath . 'BlushYSLn06.png';
+        $blushYsl->is_active = true;
+        $blushYsl->save();
 
-        // --- CIPRIE HUDA BEAUTY ---
-
-        $cipriaHudaConfigs = [
-            ['name' => 'Easy Bake Powder - Banana Bread', 'slug' => 'huda-easy-bake-banana-bread', 'file' => 'CipriaHudaBananaBread.png', 'sku' => 'HUDA-POWDER-BB', 'shade' => 'Banana Bread'],
-            ['name' => 'Easy Bake Powder - Blondie', 'slug' => 'huda-easy-bake-blondie', 'file' => 'CipriaHudaBlondie.png', 'sku' => 'HUDA-POWDER-BLOND', 'shade' => 'Blondie'],
-            ['name' => 'Easy Bake Powder - Cherry Blossom Cake', 'slug' => 'huda-easy-bake-cherry-blossom', 'file' => 'CipriaHudaCherryBlossomCake.png', 'sku' => 'HUDA-POWDER-CBC', 'shade' => 'Cherry Blossom Cake'],
-            ['name' => 'Easy Bake Powder - Kunafa', 'slug' => 'huda-easy-bake-kunafa', 'file' => 'CipriaHudaKunafa.png', 'sku' => 'HUDA-POWDER-KUNAFA', 'shade' => 'Kunafa'],
-            ['name' => 'Easy Bake Powder - Matcha Cupcake', 'slug' => 'huda-easy-bake-matcha-cupcake', 'file' => 'CipriaHudaMatchaCupcake.png', 'sku' => 'HUDA-POWDER-MC', 'shade' => 'Matcha Cupcake'],
-            ['name' => 'Easy Bake Powder - Matcha Milk Cake', 'slug' => 'huda-easy-bake-matcha-milk-cake', 'file' => 'CipriaHudaMatchaMilkCake.png', 'sku' => 'HUDA-POWDER-MMC', 'shade' => 'Matcha Milk Cake'],
-            ['name' => 'Easy Bake Powder - Pound Cake', 'slug' => 'huda-easy-bake-pound-cake', 'file' => 'CipriaHudaPoundCake.png', 'sku' => 'HUDA-POWDER-PC', 'shade' => 'Pound Cake'],
+        $variantiBlush = [
+            ['sku' => 'YSL-BL-06', 'shade' => 'N. 06', 'prezzo' => 49.00, 'stock' => 16, 'img' => 'BlushYSLn06.png'],
+            ['sku' => 'YSL-BL-37', 'shade' => 'N. 37', 'prezzo' => 49.00, 'stock' => 11, 'img' => 'BlushYSLn37.png'],
+            ['sku' => 'YSL-BL-42', 'shade' => 'N. 42', 'prezzo' => 49.00, 'stock' => 14, 'img' => 'BlushYSLn42.png'],
+            ['sku' => 'YSL-BL-44', 'shade' => 'N. 44', 'prezzo' => 49.00, 'stock' => 8, 'img' => 'BlushYSLn44.png'],
+            ['sku' => 'YSL-BL-54', 'shade' => 'N. 54', 'prezzo' => 49.00, 'stock' => 13, 'img' => 'BlushYSLn54.png'],
+            ['sku' => 'YSL-BL-87', 'shade' => 'N. 87', 'prezzo' => 49.00, 'stock' => 7, 'img' => 'BlushYSLn87.png'],
+            ['sku' => 'YSL-BL-93', 'shade' => 'N. 93', 'prezzo' => 49.00, 'stock' => 10, 'img' => 'BlushYSn93.png'],
         ];
 
-        foreach ($cipriaHudaConfigs as $config) {
-            $product = new Product();
-            $product->category_id = $makeupCategory->id;
-            $product->name = $config['name'];
-            $product->slug = $config['slug'];
-            $product->description = 'Cipria in polvere libera ultra-fine per fissare il trucco e opacizzare l’incarnato.';
-            $product->brand = 'Huda Beauty';
-            $product->img_path = 'imgMakeup/' . $config['file'];
-            $product->is_active = true;
-            $product->save();
-
-            $variant = new ProductVariant();
-            $variant->product_id = $product->id;
-            $variant->sku = $config['sku'];
-            $variant->price = '42.00';
-            $variant->stock_quantity = 35;
-            $variant->attributes = ['colore' => $config['shade']];
-            $variant->img_path = 'imgMakeup/' . $config['file'];
-            $variant->save();
+        foreach ($variantiBlush as $item) {
+            $var = new ProductVariant();
+            $var->product_id = $blushYsl->id;
+            $var->sku = $item['sku'];
+            $var->price = $item['prezzo'];
+            $var->stock_quantity = $item['stock'];
+            $var->attributes = ['tonalita' => $item['shade']];
+            $var->img_path = $basePath . $item['img'];
+            $var->save();
         }
 
+        // ==========================================
+        // 3. ROSSETTO AUDRER BEAUTY (8 VARIANTI)
+        // ==========================================
+        $rossettoAudrer = new Product();
+        $rossettoAudrer->category_id = $category->id;
+        $rossettoAudrer->name = 'Velvet Matte Lipstick';
+        $rossettoAudrer->slug = 'audrer-beauty-velvet-matte-lipstick';
+        $rossettoAudrer->brand = 'Audrer Beauty';
+        $rossettoAudrer->description = 'Rossetto pieno e confortevole dal finish mat vellutato, formulato per donare colore intenso senza seccare le labbra.';
+        $rossettoAudrer->img_path = $basePath . 'rossettoAudrer01.png';
+        $rossettoAudrer->is_active = true;
+        $rossettoAudrer->save();
 
-        // --- SPRAY FISSANTE CHARLOTTE TILBURY ---
-        $charlotte = new Product();
-        $charlotte->category_id = $makeupCategory->id;
-        $charlotte->name = 'Airbrush Flawless Setting Spray Matte';
-        $charlotte->slug = 'charlotte-airbrush-setting-spray-matte';
-        $charlotte->description = 'Spray fissante e opacizzante a lunga tenuta per un effetto levigato e perfetto.';
-        $charlotte->brand = 'Charlotte Tilbury';
-        $charlotte->img_path = 'imgMakeup/FissanteCharlotte.png';
-        $charlotte->is_active = true;
-        $charlotte->save();
-
-        $varCharlotte = new ProductVariant();
-        $varCharlotte->product_id = $charlotte->id;
-        $varCharlotte->sku = 'CT-SPRAY-MATTE';
-        $varCharlotte->price = '36.00';
-        $varCharlotte->stock_quantity = 40;
-        $varCharlotte->attributes = ['volume' => '100ml'];
-        $varCharlotte->img_path = 'imgMakeup/FissanteCharlotte.png';
-        $varCharlotte->save();
-
-
-        // --- ROSSETTI AUDRER BEAUTY ---
-
-        $audrerConfigs = [
-            ['name' => 'Audrer Lipstick - N.01', 'slug' => 'audrer-lipstick-01', 'file' => 'rossettoAudrer01.png', 'sku' => 'AUDRER-LIP-01', 'shade' => 'N. 01'],
-            ['name' => 'Audrer Lipstick - N.02', 'slug' => 'audrer-lipstick-02', 'file' => 'rossettoAudrer02.png', 'sku' => 'AUDRER-LIP-02', 'shade' => 'N. 02'],
-            ['name' => 'Audrer Lipstick - N.03', 'slug' => 'audrer-lipstick-03', 'file' => 'rossettoAudrer03.png', 'sku' => 'AUDRER-LIP-03', 'shade' => 'N. 03'],
-            ['name' => 'Audrer Lipstick - N.04', 'slug' => 'audrer-lipstick-04', 'file' => 'rossettoAudrer04.png', 'sku' => 'AUDRER-LIP-04', 'shade' => 'N. 04'],
-            ['name' => 'Audrer Lipstick - N.05', 'slug' => 'audrer-lipstick-05', 'file' => 'rossettoAudrer05.png', 'sku' => 'AUDRER-LIP-05', 'shade' => 'N. 05'],
-            ['name' => 'Audrer Lipstick - N.06', 'slug' => 'audrer-lipstick-06', 'file' => 'rossettoAudrer06.png', 'sku' => 'AUDRER-LIP-06', 'shade' => 'N. 06'],
-            ['name' => 'Audrer Lipstick - N.07', 'slug' => 'audrer-lipstick-07', 'file' => 'rossettoAudrer07.png', 'sku' => 'AUDRER-LIP-07', 'shade' => 'N. 07'],
+        $variantiAudrer = [
+            ['sku' => 'AUD-LIP-01', 'shade' => '01', 'prezzo' => 27.00, 'stock' => 18, 'img' => 'rossettoAudrer01.png'],
+            ['sku' => 'AUD-LIP-02', 'shade' => '02', 'prezzo' => 27.00, 'stock' => 15, 'img' => 'rossettoAudrer02.png'],
+            ['sku' => 'AUD-LIP-03', 'shade' => '03', 'prezzo' => 27.00, 'stock' => 12, 'img' => 'rossettoAudrer03.png'],
+            ['sku' => 'AUD-LIP-04', 'shade' => '04', 'prezzo' => 27.00, 'stock' => 14, 'img' => 'rossettoAudrer04.png'],
+            ['sku' => 'AUD-LIP-05', 'shade' => '05', 'prezzo' => 27.00, 'stock' => 9, 'img' => 'rossettoAudrer05.png'],
+            ['sku' => 'AUD-LIP-05-2', 'shade' => '05 Edizione Speciale', 'prezzo' => 27.00, 'stock' => 6, 'img' => 'rossettoAudrer05_2.png'],
+            ['sku' => 'AUD-LIP-06', 'shade' => '06', 'prezzo' => 27.00, 'stock' => 11, 'img' => 'rossettoAudrer06.png'],
+            ['sku' => 'AUD-LIP-07', 'shade' => '07', 'prezzo' => 27.00, 'stock' => 13, 'img' => 'rossettoAudrer07.png'],
         ];
 
-        foreach ($audrerConfigs as $config) {
-            $product = new Product();
-            $product->category_id = $makeupCategory->id;
-            $product->name = $config['name'];
-            $product->slug = $config['slug'];
-            $product->description = 'Rossetto cremoso e confortevole dal colore intenso e definizione impeccabile.';
-            $product->brand = 'Audrer Beauty';
-            $product->img_path = 'imgMakeup/' . $config['file'];
-            $product->is_active = true;
-            $product->save();
-
-            $variant = new ProductVariant();
-            $variant->product_id = $product->id;
-            $variant->sku = $config['sku'];
-            $variant->price = '28.00';
-            $variant->stock_quantity = 30;
-            $variant->attributes = ['colore' => $config['shade']];
-            $variant->img_path = 'imgMakeup/' . $config['file'];
-            $variant->save();
+        foreach ($variantiAudrer as $item) {
+            $var = new ProductVariant();
+            $var->product_id = $rossettoAudrer->id;
+            $var->sku = $item['sku'];
+            $var->price = $item['prezzo'];
+            $var->stock_quantity = $item['stock'];
+            $var->attributes = ['shade' => $item['shade']];
+            $var->img_path = $basePath . $item['img'];
+            $var->save();
         }
 
+        // ==========================================
+        // 4. ROSSETTO NABLA (7 VARIANTI)
+        // ==========================================
+        $rossettoNabla = new Product();
+        $rossettoNabla->category_id = $category->id;
+        $rossettoNabla->name = 'Beyond Blurry Lipstick';
+        $rossettoNabla->slug = 'nabla-beyond-blurry-lipstick';
+        $rossettoNabla->brand = 'NABLA';
+        $rossettoNabla->description = 'Rossetto cremoso e levigante dall\'effetto soft-focus che avvolge le labbra con un velo di colore uniforme e confortevole.';
+        $rossettoNabla->img_path = $basePath . 'rossettoNablaSublime.png';
+        $rossettoNabla->is_active = true;
+        $rossettoNabla->save();
 
-        // --- ROSSETTI NABLA ---
-
-        $nablaConfigs = [
-            ['name' => 'Nabla Sublime Lipstick - Ardor', 'slug' => 'nabla-sublime-ardor', 'file' => 'rossettoNablaArdor.png', 'sku' => 'NABLA-LIP-ARDOR', 'shade' => 'Ardor'],
-            ['name' => 'Nabla Sublime Lipstick - Dea', 'slug' => 'nabla-sublime-dea', 'file' => 'rossettoNablaDea.png', 'sku' => 'NABLA-LIP-DEA', 'shade' => 'Dea'],
-            ['name' => 'Nabla Sublime Lipstick - Libido', 'slug' => 'nabla-sublime-libido', 'file' => 'rossettoNablaLibido.png', 'sku' => 'NABLA-LIP-LIBIDO', 'shade' => 'Libido'],
-            ['name' => 'Nabla Sublime Lipstick - Lunar', 'slug' => 'nabla-sublime-lunar', 'file' => 'rossettoNablaLunar.png', 'sku' => 'NABLA-LIP-LUNAR', 'shade' => 'Lunar'],
-            ['name' => 'Nabla Sublime Lipstick - Luz', 'slug' => 'nabla-sublime-luz', 'file' => 'rossettoNablaLuz.png', 'sku' => 'NABLA-LIP-LUZ', 'shade' => 'Luz'],
-            ['name' => 'Nabla Sublime Lipstick - Solstice', 'slug' => 'nabla-sublime-solstice', 'file' => 'rossettoNablaSolstice.png', 'sku' => 'NABLA-LIP-SOLSTICE', 'shade' => 'Solstice'],
-            ['name' => 'Nabla Sublime Lipstick - Sublime', 'slug' => 'nabla-sublime-sublime', 'file' => 'rossettoNablaSublime.png', 'sku' => 'NABLA-LIP-SUBLIME', 'shade' => 'Sublime'],
+        $variantiNabla = [
+            ['sku' => 'NAB-LIP-SUB', 'shade' => 'Sublime', 'prezzo' => 24.50, 'stock' => 17, 'img' => 'rossettoNablaSublime.png'],
+            ['sku' => 'NAB-LIP-ARD', 'shade' => 'Ardor', 'prezzo' => 24.50, 'stock' => 12, 'img' => 'rossettoNablaArdor.png'],
+            ['sku' => 'NAB-LIP-DEA', 'shade' => 'Dea', 'prezzo' => 24.50, 'stock' => 15, 'img' => 'rossettoNablaDea.png'],
+            ['sku' => 'NAB-LIP-LIB', 'shade' => 'Libido', 'prezzo' => 24.50, 'stock' => 9, 'img' => 'rossettoNablaLibido.png'],
+            ['sku' => 'NAB-LIP-LUN', 'shade' => 'Lunar', 'prezzo' => 24.50, 'stock' => 14, 'img' => 'rossettoNablaLunar.png'],
+            ['sku' => 'NAB-LIP-LUZ', 'shade' => 'Luz', 'prezzo' => 24.50, 'stock' => 11, 'img' => 'rossettoNablaLuz.png'],
+            ['sku' => 'NAB-LIP-SOL', 'shade' => 'Solstice', 'prezzo' => 24.50, 'stock' => 8, 'img' => 'rossettoNablaSolstice.png'],
         ];
 
-        foreach ($nablaConfigs as $config) {
-            $product = new Product();
-            $product->category_id = $makeupCategory->id;
-            $product->name = $config['name'];
-            $product->slug = $config['slug'];
-            $product->description = 'Rossetto luminoso dal finish elegante e idratante firmato Nabla.';
-            $product->brand = 'Nabla';
-            $product->img_path = 'imgMakeup/' . $config['file'];
-            $product->is_active = true;
-            $product->save();
-
-            $variant = new ProductVariant();
-            $variant->product_id = $product->id;
-            $variant->sku = $config['sku'];
-            $variant->price = '25.00';
-            $variant->stock_quantity = 30;
-            $variant->attributes = ['colore' => $config['shade']];
-            $variant->img_path = 'imgMakeup/' . $config['file'];
-            $variant->save();
+        foreach ($variantiNabla as $item) {
+            $var = new ProductVariant();
+            $var->product_id = $rossettoNabla->id;
+            $var->sku = $item['sku'];
+            $var->price = $item['prezzo'];
+            $var->stock_quantity = $item['stock'];
+            $var->attributes = ['shade' => $item['shade']];
+            $var->img_path = $basePath . $item['img'];
+            $var->save();
         }
+
+        // ==========================================
+        // 5. SPRAY FISSANTE CHARLOTTE TILBURY (1 VARIANTE)
+        // ==========================================
+        $fissanteCharlotte = new Product();
+        $fissanteCharlotte->category_id = $category->id;
+        $fissanteCharlotte->name = 'Airbrush Flawless Setting Spray Matte Blur';
+        $fissanteCharlotte->slug = 'charlotte-tilbury-airbrush-flawless-setting-spray-matte-blur';
+        $fissanteCharlotte->brand = 'Charlotte Tilbury';
+        $fissanteCharlotte->description = 'Spray fissante opacizzante ad effetto levigante che fissa il trucco a lungo e riduce visibilmente l\'effetto lucido durante la giornata.';
+        $fissanteCharlotte->img_path = $basePath . 'FissanteCharlotte.png';
+        $fissanteCharlotte->is_active = true;
+        $fissanteCharlotte->save();
+
+        $varFissante = new ProductVariant();
+        $varFissante->product_id = $fissanteCharlotte->id;
+        $varFissante->sku = 'CT-SET-MAT';
+        $varFissante->price = 38.00;
+        $varFissante->stock_quantity = 20;
+        $varFissante->attributes = ['finish' => 'Matte Blur'];
+        $varFissante->img_path = $basePath . 'FissanteCharlotte.png';
+        $varFissante->save();
     }
 }
