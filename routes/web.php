@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,4 +18,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    // Catalogo completo
+});
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
+// Dettaglio singolo prodotto (usa lo slug invece dell'ID per URL più puliti)
+Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
+
+require __DIR__ . '/auth.php';
