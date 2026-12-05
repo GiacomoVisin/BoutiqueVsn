@@ -1,3 +1,6 @@
+/* ==========================================================================
+   1. IMPORT & VARIABILI (PALETTE BOUTIQUE VSN)
+   ========================================================================== */
 @import 'bootstrap/scss/bootstrap';
 
 :root {
@@ -10,6 +13,9 @@
     --border-light: #efeae6;
 }
 
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -25,7 +31,9 @@ body {
     line-height: 1.6;
 }
 
-/* Navbar minimale */
+/* ==========================================================================
+   3. NAVBAR & HERO BANNER
+   ========================================================================== */
 .navbar {
     background-color: #ffffff;
     border-bottom: 1px solid var(--border-light);
@@ -52,7 +60,6 @@ body {
     color: var(--accent);
 }
 
-/* Hero Banner */
 .hero {
     text-align: center;
     padding: 60px 20px 45px;
@@ -84,20 +91,21 @@ body {
     font-size: 1rem;
 }
 
+/* ==========================================================================
+   4. CATALOGO: GRIGLIA & PRODUCT CARD
+   ========================================================================== */
 .container {
     max-width: 1240px;
     margin: 0 auto;
     padding: 0 24px 80px;
 }
 
-/* Griglia Prodotti */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 30px;
 }
 
-/* Card Prodotto */
 .card {
     background: var(--bg-card);
     border: 1px solid var(--border-light);
@@ -116,7 +124,6 @@ body {
     border-color: #e2d8d0;
 }
 
-/* Badge Categoria */
 .category-badge {
     position: absolute;
     top: 14px;
@@ -132,7 +139,6 @@ body {
     z-index: 2;
 }
 
-/* Box Immagine */
 .img-container {
     width: 100%;
     height: 250px;
@@ -156,7 +162,6 @@ body {
     transform: scale(1.07);
 }
 
-/* Contenuto Testuale Card */
 .card-body {
     padding: 20px 22px 12px;
     flex-grow: 1;
@@ -200,7 +205,6 @@ body {
     overflow: hidden;
 }
 
-/* Footer Card */
 .card-footer {
     padding: 16px 22px 22px;
     display: flex;
@@ -233,7 +237,9 @@ body {
     transform: scale(1.03);
 }
 
-/* Paginazione pulita */
+/* ==========================================================================
+   5. PAGINAZIONE & STATO VUOTO
+   ========================================================================== */
 .pagination-wrapper {
     margin-top: 60px;
     display: flex;
@@ -306,9 +312,9 @@ body {
     border: 1px dashed var(--border-light);
 }
 
-/* =========================================
-   PAGINA DETTAGLIO PRODOTTO (SHOW)
-   ========================================= */
+/* ==========================================================================
+   6. DETTAGLIO PRODOTTO (SHOW): LAYOUT & IMMAGINE
+   ========================================================================== */
 .vsn-show-container {
     max-width: 1140px;
     margin: 0 auto;
@@ -370,6 +376,9 @@ body {
     object-fit: contain;
 }
 
+/* ==========================================================================
+   7. DETTAGLIO PRODOTTO (SHOW): INFO, PREZZO & STOCK
+   ========================================================================== */
 .vsn-brand {
     margin: 0 0 6px;
     font-size: 0.78rem;
@@ -431,7 +440,9 @@ body {
     color: var(--text-muted);
 }
 
-/* Varianti affiancate senza JS */
+/* ==========================================================================
+   8. DETTAGLIO PRODOTTO (SHOW): VARIANTI AFFIANCATE & ATTRIBUTI
+   ========================================================================== */
 .vsn-variants {
     margin-bottom: 24px;
 }
@@ -492,7 +503,6 @@ body {
     flex-shrink: 0;
 }
 
-/* Attributi variante */
 .vsn-attributes {
     display: flex;
     flex-wrap: wrap;
@@ -518,7 +528,9 @@ body {
     color: var(--text-main);
 }
 
-/* Form carrello */
+/* ==========================================================================
+   9. DETTAGLIO PRODOTTO (SHOW): FORM CARRELLO
+   ========================================================================== */
 .vsn-cart-form {
     display: flex;
     flex-wrap: wrap;
