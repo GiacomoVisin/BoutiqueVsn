@@ -26,9 +26,9 @@
     <main class="vsn-show-container">
         @if($product->category)
             <nav class="vsn-breadcrumb">
-                <a href="{{ url('/') }}">Home</a>
+                <a href="{{ url('/products') }}">Home</a>
                 <span>/</span>
-                <a href="{{ url('/categoria/' . $product->category->slug) }}">{{ $product->category->name }}</a>
+                <span> {{ $product->category->name }} </span>
                 <span>/</span>
                 <span>{{ $product->name }}</span>
             </nav>
