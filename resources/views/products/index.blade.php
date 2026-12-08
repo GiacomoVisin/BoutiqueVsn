@@ -30,6 +30,66 @@
         <p>Fragranze iconiche, skincare coreana e make-up selezionato per esaltare la tua unicità.</p>
     </div>
 
+    <form action="{{ url()->current() }}" method="GET" class="vsn-filters">
+        <div class="vsn-filter-group">
+            <label for="filter-q" class="vsn-filter-label">Cerca</label>
+            <input type="text" id="filter-q" name="q" value="{{ request('q') }}" placeholder="Nome, brand, SKU..."
+                class="vsn-filter-input">
+        </div>
+
+        <div class="vsn-filter-group">
+            <label for="filter-categoria" class="vsn-filter-label">Categoria</label>
+            <select id="filter-categoria" name="categoria" class="vsn-filter-select">
+                <option value="">Tutte le categorie</option>
+                @foreach($categories as $cat)
+                    <option value="{{ $cat->slug }}" @selected(request('categoria') === $cat->slug)>
+                        {{ $cat->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="vsn-filter-group">
+            <label for="filter-brand" class="vsn-filter-label">Brand</label>
+            <select id="filter-brand" name="brand" class="vsn-filter-select">
+                <option value="">Tutti i brand</option>
+                @foreach($brands as $brandName)
+                    <option value="{{ $brandName }}" @selected(request('brand') === $brandName)>
+                        {{ $brandName }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="vsn-filter-group vsn-filter-price">
+            <label class="vsn-filter-label">Prezzo (€)</label>
+            <div class="vsn-price-inputs">
+                <input type="number" step="0.50" min="0" name="prezzo_min" value="{{ request('prezzo_min') }}"
+                    placeholder="Min" class="vsn-filter-input vsn-num-input">
+                <span>-</span>
+                <input type="number" step="0.50" min="0" name="prezzo_max" value="{{ request('prezzo_max') }}"
+                    placeholder="Max" class="vsn-filter-input vsn-num-input">
+            </div>
+        </div>
+
+        <div class="vsn-filter-group">
+            <label for="filter-sort" class="vsn-filter-label">Ordina per</label>
+            <select id="filter-sort" name="sort" class="vsn-filter-select">
+                <option value="newest" @selected(request('sort', 'newest') === 'newest')>Più recenti</option>
+                <option value="price_asc" @selected(request('sort') === 'price_asc')>Prezzo: crescente</option>
+                <option value="price_desc" @selected(request('sort') === 'price_desc')>Prezzo: decrescente</option>
+                <option value="name" @selected(request('sort') === 'name')>Nome A-Z</option>
+            </select>
+        </div>
+
+        <div class="vsn-filter-actions">
+            <button type="submit" class="vsn-btn-apply">Applica</button>
+            @if(request()->hasAny(['q', 'categoria', 'brand', 'prezzo_min', 'prezzo_max', 'sort']))
+                <a href="{{ url()->current() }}" class="vsn-btn-reset">Reset</a>
+            @endif
+        </div>
+    </form>
+
     <div class="container">
         <div class="grid">
             @forelse($products as $product)
