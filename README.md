@@ -1,66 +1,49 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Boutique VSN — E-Commerce Cosmetics & Beauty (Server-Side Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Boutique VSN** è una piattaforma e-commerce dedicata al mondo beauty (Make-up, Skincare, Profumi e Haircare), sviluppata interamente in **Laravel** con rendering **100% Server-Side (senza JavaScript applicativo)** per la navigazione, il filtraggio del catalogo, la selezione delle varianti e la gestione del carrello.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Caratteristiche principali
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Architettura Zero-JS**: Tutta l'interattività (filtri, ordinamento, cambio variante, aggiunta e aggiornamento del carrello) è gestita tramite URL query string, link semantici, form HTTP e sessioni Laravel.
+- **Gestione Prodotti e Varianti (`1:N`)**: Ogni prodotto supporta più varianti (`ProductVariant`) con prezzo, giacenza di magazzino (`stock_quantity`), codice `SKU`, immagine dedicata e attributi dinamici in formato JSON (tonalità, formato, finish, attivi).
+- **Catalogo con Filtri Avanzati**:
+  - Ricerca testuale su nome prodotto, brand, descrizione e SKU delle varianti.
+  - Filtro per categoria (`slug`), brand e fascia di prezzo (`prezzo_min` / `prezzo_max` calcolati sulle varianti).
+  - Ordinamento per novità, prezzo crescente/decrescente e ordine alfabetico, con persistenza dei filtri nella paginazione (`withQueryString()`).
+- **Scheda Prodotto Dinamica (`show`)**: Cambio variante tramite parametro `?variant=ID` con aggiornamento automatico di immagine, prezzo, disponibilità in tempo reale e prodotti correlati.
+- **Carrello basato su Sessione**: Aggiunta articoli con controllo della disponibilità massima a magazzino, modifica delle quantità, rimozione singola e calcolo automatico delle spese di spedizione (gratuita sopra i 50 €).
+- **Design System "Oro Rosa"**: Interfaccia editoriale minimalista realizzata con Bootstrap 5 e SCSS custom (`Cormorant Garamond` + `Plus Jakarta Sans`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Stack Tecnologico
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Backend**: PHP 8.2+, Laravel 11 / 12, Eloquent ORM
+- **Frontend**: Blade Templates, SCSS, Bootstrap 5, Vite
+- **Database**: MySQL / MariaDB / SQLite
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Struttura del Progetto
 
-## Laravel Sponsors
+```text
+app/
+├── Http/Controllers/
+│   └── ProductController.php      # Catalogo, filtri, dettaglio prodotto e logica carrello
+└── Models/
+    ├── Category.php               # Categorie (Makeup, Skincare, Profumi, Haircare)
+    ├── Product.php                # Prodotto base
+    └── ProductVariant.php         # Varianti prodotto (prezzo, stock, SKU, JSON attributes)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+database/
+└── seeders/                       # Seeder dedicati per categorie e prodotti con oltre 30 asset
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+resources/
+├── scss/
+│   └── app.scss                   # Palette Oro Rosa e layout responsive
+└── views/products/
+    ├── index.blade.php            # Catalogo con barra filtri e paginazione
+    ├── show.blade.php             # Dettaglio prodotto, selettore varianti e correlati
+    └── carrello.blade.php         # Riepilogo carrello, modifica quantità e rimozione
