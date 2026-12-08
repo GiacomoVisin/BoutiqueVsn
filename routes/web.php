@@ -22,6 +22,11 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
   
 });
+Route::get('/carrello', [ProductController::class, 'carrello'])->name('cart.index');
+Route::post('/carrello/aggiungi', [ProductController::class, 'aggiungiAlCarrello'])->name('cart.add');
+Route::post('/carrello/aggiorna', [ProductController::class, 'aggiornaCarrello'])->name('cart.update');
+Route::post('/carrello/rimuovi', [ProductController::class, 'rimuoviDalCarrello'])->name('cart.remove');
+
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
