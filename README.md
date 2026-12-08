@@ -1,4 +1,4 @@
-# Boutique VSN — E-Commerce Cosmetics & Beauty (Server-Side Laravel)
+# Boutique VSN — E-Commerce Cosmetics & Beauty (Server-Side Laravel) WORK IN PROGRESS!!!  ⚠️
 
 **Boutique VSN** è una piattaforma e-commerce dedicata al mondo beauty (Make-up, Skincare, Profumi e Haircare), sviluppata interamente in **Laravel** con rendering **100% Server-Side (senza JavaScript applicativo)** per la navigazione, il filtraggio del catalogo, la selezione delle varianti e la gestione del carrello.
 
